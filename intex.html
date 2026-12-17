@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#160d32" />
+    <title>Grade 12 Banzon | Retro Disco Memories</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <span class="logo-icon">✦</span>
+        G12 BANZON
+      </a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#photobooth">Photo Booth</a>
+        <a href="#gallery">Memories</a>
+      </div>
+
+      <a href="#photobooth" class="nav-button">Create Memories</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="home">
+      <div class="disco-ball">✦</div>
+
+      <div class="hero-content">
+        <span class="eyebrow">GRADE 12 BANZON PRESENTS</span>
+
+        <h1>
+          RETRO
+          <span>DISCO</span>
+          NIGHT
+        </h1>
+
+        <p class="hero-subtitle">ONE NIGHT. A THOUSAND MEMORIES.</p>
+
+        <p class="hero-description">
+          Relive the moments, capture the memories, and make your own retro-inspired photos!
+        </p>
+
+        <a href="#photobooth" class="primary-button"> ENTER THE PHOTO BOOTH → </a>
+      </div>
+
+      <div class="hero-decoration decoration-one">★</div>
+      <div class="hero-decoration decoration-two">✦</div>
+      <div class="hero-decoration decoration-three">♫</div>
+    </header>
+
+    <!-- PHOTO BOOTH -->
+    <section class="section photobooth" id="photobooth">
+      <div class="section-heading">
+        <span class="eyebrow">YOUR MOMENTS, YOUR STYLE</span>
+        <h2>THE <span>PHOTO BOOTH</span></h2>
+        <p>Upload your favorite pictures and give them an 80s makeover.</p>
+      </div>
+
+      <div class="editor-layout">
+        <!-- LEFT PANEL -->
+        <div class="editor-sidebar">
+          <div class="panel">
+            <h3>01. Upload Photos</h3>
+
+            <label for="photoInput" class="upload-area">
+              <span class="upload-icon">＋</span>
+              <strong>Choose Your Photos</strong>
+              <small>PNG, JPG, JPEG, WEBP</small>
+              <small>Multiple photos supported</small>
+            </label>
+
+            <input type="file" id="photoInput" accept="image/*" multiple hidden />
+
+            <p class="helper-text" id="photoCount">No photos uploaded yet.</p>
+          </div>
+
+          <div class="panel">
+            <h3>02. Choose Your Frame</h3>
+
+            <div class="frame-options">
+              <button class="frame-option active" data-frame="disco">
+                <span class="frame-sample disco-frame"></span>
+                <span>Disco Fever</span>
+              </button>
+
+              <button class="frame-option" data-frame="neon">
+                <span class="frame-sample neon-frame"></span>
+                <span>Neon Nights</span>
+              </button>
+
+              <button class="frame-option" data-frame="sunset">
+                <span class="frame-sample sunset-frame"></span>
+                <span>Retro Sunset</span>
+              </button>
+
+              <button class="frame-option" data-frame="classic">
+                <span class="frame-sample classic-frame"></span>
+                <span>Vintage 80s</span>
+              </button>
+
+              <button class="frame-option" data-frame="cyber">
+                <span class="frame-sample cyber-frame"></span>
+                <span>Cyber Disco</span>
+              </button>
+
+              <button class="frame-option" data-frame="minimal">
+                <span class="frame-sample minimal-frame"></span>
+                <span>Retro Minimal</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>03. Add Your Name</h3>
+
+            <input type="text" id="studentName" class="name-input" placeholder="Enter your name" maxlength="35" />
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="preview-panel">
+          <div class="preview-header">
+            <h3>LIVE PREVIEW</h3>
+            <span class="live-indicator">● LIVE</span>
+          </div>
+
+          <div class="canvas-wrapper">
+            <canvas id="photoCanvas" width="1000" height="1000"></canvas>
+
+            <div class="empty-preview" id="emptyPreview">
+              <span>📸</span>
+              <h3>Your memories go here!</h3>
+              <p>Upload a photo to get started.</p>
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button class="secondary-button" id="previousPhoto">← Previous</button>
+
+            <span id="photoPosition">0 / 0</span>
+
+            <button class="secondary-button" id="nextPhoto">Next →</button>
+          </div>
+
+          <button class="download-button" id="downloadPhoto" disabled>↓ SAVE FRAMED PHOTO</button>
+        </div>
+      </div>
+
+      <div class="photo-thumbnails" id="photoThumbnails"></div>
+    </section>
+
+    <!-- VIDEO MEMORIES -->
+    <section class="section video-section" id="videos">
+      <div class="section-heading">
+        <span class="eyebrow">KEEP THE MOMENTS ALIVE</span>
+        <h2>VIDEO <span>MEMORIES</span></h2>
+        <p>Upload your favorite video clips from the party.</p>
+      </div>
+
+      <label for="videoInput" class="video-upload">
+        <span>🎬</span>
+        <strong>Upload Your Videos</strong>
+        <small>MP4, MOV, WEBM and other browser-supported formats</small>
+        <button type="button" class="primary-button">SELECT VIDEOS</button>
+      </label>
+
+      <input type="file" id="videoInput" accept="video/*" multiple hidden />
+
+      <div class="video-gallery" id="videoGallery"></div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section class="section gallery-section" id="gallery">
+      <div class="section-heading">
+        <span class="eyebrow">OUR FAVORITE MOMENTS</span>
+        <h2>THE <span>MEMORY WALL</span></h2>
+        <p>A collection of the photos uploaded during this session.</p>
+      </div>
+
+      <div class="gallery-grid" id="memoryGallery">
+        <div class="gallery-empty">
+          <span>✨</span>
+          <p>Your memories will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-star">✦</div>
+      <h2>GRADE 12 BANZON</h2>
+      <p>ONE NIGHT. A THOUSAND MEMORIES.</p>
+      <small>© 2026 Grade 12 Banzon | Retro Disco Night</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
